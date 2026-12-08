@@ -1,0 +1,40 @@
+services:
+  searxng:
+    image: ghcr.io/appjail-makejails/searxng:15.1
+    restart: unless-stopped
+    ports:
+      - 8080:8080/tcp
+    volumes:
+      - /containers/searxng/usr_local_etc_searxng:/usr/local/etc/searxng
+      - /containers/searxng/var_cache_searxng:/var/cache/searxng
+    environment:
+      PGID: "1000"
+      PUID: "1000"
+      UMASK: "0022"
+x-daemonless:
+  title: SearxNG
+  description: SearXNG is a free internet metasearch engine which aggregates results from more than 70 search services. Users are neither tracked nor profiled. Additionally, SearXNG can be used over Tor for online anonymity.
+  category: Productivity & Docs
+  upstream_url: https://github.com/searxng/searxng
+  web_url: https://docs.searxng.org/
+  appjail: true
+  docs:
+    ports:
+      "8080": Web UI
+    volumes:
+      /usr/local/etc/searxng:
+        desc: Settings (settings.yml)
+        level: primary
+      /var/cache/searxng:
+        desc: Cache and favicons
+        level: primary
+    env:
+      PGID:
+        desc: Equivalent to `PUID` but for the Process Group ID.
+        level: advanced
+      PUID:
+        desc: Process User ID for the container's main process, allowing you to match the owner of files written to mounted host volumes to your host system's user. Writable volumes are changed based on this environment variable.
+        level: advanced
+      UMASK:
+        desc: Override default umask setting.
+        level: advanced
